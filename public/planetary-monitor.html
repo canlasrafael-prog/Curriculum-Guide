@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Planetary Systems Monitor — EduSpace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: white; font-family: 'Inter', sans-serif; min-height: 100vh; padding: 2rem; }
+    h1 { font-family: 'Outfit', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 0.9rem; color: #a3c9b3; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; margin-bottom: 0.75rem; background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .mc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .mc-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #a3c9b3; }
+    .mc-status { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; transition: all 0.4s; }
+    .gauges-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .gauge-card { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1rem; border: 0.5px solid rgba(255,255,255,0.08); }
+    .gauge-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .gauge-label { font-size: 12px; color: #a3c9b3; }
+    .gauge-reading { font-size: 18px; font-weight: 500; color: white; transition: color 0.4s; }
+    .gauge-bar-bg { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+    .gauge-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease, background 0.4s ease; }
+    input[type=range] { width: 100%; accent-color: #10b981; }
+    .gauge-sublabel { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 4px; transition: color 0.3s; }
+    .readout-panel { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1.25rem 1.5rem; border: 0.5px solid rgba(255,255,255,0.08); margin-bottom: 12px; }
+    .readout-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+    .readout-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #a3c9b3; }
+    .readout-score { font-size: 36px; font-weight: 500; transition: color 0.4s; }
+    .readout-bar-bg { height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden; margin-bottom: 1rem; }
+    .readout-bar-fill { height: 100%; border-radius: 5px; transition: width 0.5s ease, background 0.5s ease; }
+    .verdict-title { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+    .verdict-desc { font-size: 12px; color: #a3c9b3; margin: 0; line-height: 1.5; }
+    .alerts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .alert-chip { border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 11px; line-height: 1.4; }
+    .chip-label { font-weight: 500; font-size: 12px; margin-bottom: 2px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #a3c9b3; background: transparent; border: 0.5px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; margin-bottom: 1.5rem; text-decoration: none; }
+    .back-btn:hover { background: rgba(255,255,255,0.05); }
+    .wrapper { max-width: 680px; margin: 0 auto; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+    <a href="javascript:window.close()" class="back-btn">← Close App</a>
+    <div class="badge">Week 1 — Earth Science</div>
+    <h1>Planetary Systems Monitor</h1>
+    <p class="subtitle">Adjust the four planetary variables and find the perfect balance for life. Watch your habitability index respond in real time.</p>
+
+    <div class="mc-header">
+      <span class="mc-label">Systems Monitor</span>
+      <span class="mc-status" id="mcStatus">● Analysing</span>
+    </div>
+
+    <div class="gauges-grid">
+      <div class="gauge-card">
+        <div class="gauge-top"><span class="gauge-label">🌡️ Temperature</span><span class="gauge-reading" id="tempRead">50°C</span></div>
+        <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="tempBar" style="width:50%"></div></div>
+        <input type="range" min="0" max="100" value="50" step="1" id="temp" oninput="update()">
+        <div class="gauge-sublabel" id="tempSub">Within habitable range</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-top"><span class="gauge-label">💧 Water Level</span><span class="gauge-reading" id="waterRead">50%</span></div>
+        <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="waterBar" style="width:50%"></div></div>
+        <input type="range" min="0" max="100" value="50" step="1" id="water" oninput="update()">
+        <div class="gauge-sublabel" id="waterSub">Stable surface water</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-top"><span class="gauge-label">☁️ Atmosphere</span><span class="gauge-reading" id="atmoRead">50%</span></div>
+        <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="atmoBar" style="width:50%"></div></div>
+        <input type="range" min="0" max="100" value="50" step="1" id="atmo" oninput="update()">
+        <div class="gauge-sublabel" id="atmoSub">Adequate shielding</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-top"><span class="gauge-label">🌱 Vegetation</span><span class="gauge-reading" id="vegRead">50%</span></div>
+        <div class="gauge-bar-bg"><div class="gauge-bar-fill" id="vegBar" style="width:50%"></div></div>
+        <input type="range" min="0" max="100" value="50" step="1" id="veg" oninput="update()">
+        <div class="gauge-sublabel" id="vegSub">Oxygen production active</div>
+      </div>
+    </div>
+
+    <div class="readout-panel">
+      <div class="readout-top">
+        <span class="readout-label">Habitability Index</span>
+        <span class="readout-score" id="scoreNum">72%</span>
+      </div>
+      <div class="readout-bar-bg"><div class="readout-bar-fill" id="scoreBar" style="width:72%"></div></div>
+      <p class="verdict-title" id="verdictTitle">Moderate conditions</p>
+      <p class="verdict-desc" id="verdictDesc">Adjust variables to find the perfect balance for life.</p>
+    </div>
+
+    <div class="alerts-row" id="alertsRow"></div>
+  </div>
+
+  <script>
+    const verdicts = [
+      { min:85, title:"Optimal equilibrium", desc:"All systems nominal. This planet supports complex life — conditions mirror present-day Earth.", color:"#639922", status:"● All systems nominal", statusBg:"rgba(99,153,34,0.15)", statusColor:"#639922" },
+      { min:65, title:"Mostly stable", desc:"Minor imbalances detected. Life possible but ecosystems under stress.", color:"#378ADD", status:"● Stable", statusBg:"rgba(55,138,221,0.15)", statusColor:"#378ADD" },
+      { min:40, title:"Marginal conditions", desc:"Warning: significant imbalances. Survival possible in extreme niches only.", color:"#BA7517", status:"▲ Warning", statusBg:"rgba(186,117,23,0.15)", statusColor:"#BA7517" },
+      { min:20, title:"Hostile environment", desc:"Critical failure in multiple systems. Similar to Mars — frozen, airless, lifeless.", color:"#D85A30", status:"▲ Critical", statusBg:"rgba(216,90,48,0.15)", statusColor:"#D85A30" },
+      { min:0,  title:"Uninhabitable", desc:"Total system failure. No known life could survive these extreme conditions.", color:"#A32D2D", status:"✕ System failure", statusBg:"rgba(163,45,45,0.15)", statusColor:"#A32D2D" },
+    ];
+    const gaugeInfo = {
+      temp:  { ok:[20,80], lo:"Below freezing — surface water turns to ice", hi:"Runaway greenhouse — liquid water impossible", ok_msg:"Within habitable range" },
+      water: { ok:[15,85], lo:"Arid desert — no surface water detected", hi:"Total flood — no landmass for ecosystems", ok_msg:"Stable surface water" },
+      atmo:  { ok:[20,85], lo:"Atmosphere too thin — radiation exposure critical", hi:"Atmosphere too dense — greenhouse trap", ok_msg:"Adequate shielding" },
+      veg:   { ok:[10,90], lo:"Barren surface — no oxygen production", hi:"Overgrown — CO2 depletion risk", ok_msg:"Oxygen production active" },
+    };
+    function gaugeColor(v,key) {
+      const g = gaugeInfo[key];
+      if (v < g.ok[0] || v > g.ok[1]) return "#D85A30";
+      const mid = (g.ok[0]+g.ok[1])/2;
+      const dist = Math.abs(v-mid)/(mid-g.ok[0]);
+      if (dist < 0.3) return "#639922";
+      if (dist < 0.65) return "#378ADD";
+      return "#BA7517";
+    }
+    function gaugeSub(v,key) {
+      const g = gaugeInfo[key];
+      if (v < g.ok[0]) return g.lo;
+      if (v > g.ok[1]) return g.hi;
+      return g.ok_msg;
+    }
+    function calcScore(t,w,a,v) {
+      const tS = 100 - Math.abs(t-50)*2;
+      const wS = 100 - Math.abs(w-60)*1.8;
+      const aS = 100 - Math.abs(a-55)*2;
+      const vS = 100 - Math.abs(v-50)*1.5;
+      return Math.max(0, Math.min(100, Math.round((tS+wS+aS+vS)/4)));
+    }
+    function update() {
+      const t = +document.getElementById('temp').value;
+      const w = +document.getElementById('water').value;
+      const a = +document.getElementById('atmo').value;
+      const v = +document.getElementById('veg').value;
+      const pairs = [['temp',t,'tempRead','tempBar','tempSub','°C'],['water',w,'waterRead','waterBar','waterSub','%'],['atmo',a,'atmoRead','atmoBar','atmoSub','%'],['veg',v,'vegRead','vegBar','vegSub','%']];
+      pairs.forEach(([key,val,rid,bid,sid,unit]) => {
+        const c = gaugeColor(val,key);
+        document.getElementById(rid).textContent = val+unit;
+        document.getElementById(bid).style.width = val+'%';
+        document.getElementById(bid).style.background = c;
+        document.getElementById(sid).textContent = gaugeSub(val,key);
+        document.getElementById(sid).style.color = val < gaugeInfo[key].ok[0] || val > gaugeInfo[key].ok[1] ? '#D85A30' : 'rgba(255,255,255,0.3)';
+      });
+      const s = calcScore(t,w,a,v);
+      const vd = verdicts.find(x => s >= x.min);
+      document.getElementById('scoreNum').textContent = s+'%';
+      document.getElementById('scoreNum').style.color = vd.color;
+      document.getElementById('scoreBar').style.width = s+'%';
+      document.getElementById('scoreBar').style.background = vd.color;
+      document.getElementById('verdictTitle').textContent = vd.title;
+      document.getElementById('verdictDesc').textContent = vd.desc;
+      const st = document.getElementById('mcStatus');
+      st.textContent = vd.status;
+      st.style.background = vd.statusBg;
+      st.style.color = vd.statusColor;
+      document.getElementById('alertsRow').innerHTML = ['temp','water','atmo','veg'].map((key,i) => {
+        const val = [t,w,a,v][i];
+        const label = ['Temperature','Water','Atmosphere','Vegetation'][i];
+        const ok = val >= gaugeInfo[key].ok[0] && val <= gaugeInfo[key].ok[1];
+        return `<div class="alert-chip" style="background:${ok?'rgba(99,153,34,0.1)':'rgba(216,90,48,0.1)'};border:0.5px solid ${ok?'rgba(99,153,34,0.4)':'rgba(216,90,48,0.4)'}">
+          <div class="chip-label" style="color:${ok?'#639922':'#D85A30'}">${label}</div>
+          <div style="color:#a3c9b3">${ok?'Nominal':'Out of range'}</div>
+        </div>`;
+      }).join('');
+    }
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+*/
+
+import React, { useState, useEffect } from 'react';
+import { HeroScene } from './components/QuantumScene';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  ArrowRight, 
+  Menu, 
+  X, 
+  BookOpen, 
+  Target, 
+  Calendar, 
+  Users, 
+  ClipboardCheck, 
+  Rocket, 
+  Sparkles,
+  Info,
+  Lightbulb,
+  Cpu,
+  Globe,
+  Milestone,
+  Eye,
+  MessageSquare,
+  Presentation,
+  CheckCircle2,
+  Trophy,
+  FileText,
+  ChevronLeft
+} from 'lucide-react';
+
+type TabId = 
+  | 'overview' 
+  | 'curriculum' 
+  | 'teacher' 
+  | 'student' 
+  | 'assessment'
+  | 'week1' | 'week2' | 'week3' | 'week4' | 'week5' | 'week6' | 'week7' | 'week8';
