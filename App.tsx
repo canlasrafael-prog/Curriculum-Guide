@@ -682,6 +682,83 @@ const WEEK_DATA: Record<string, any> = {
   }
 };
 
+const EARTH_TEACHER_GUIDE = {
+  title: "Week 1: Earth Science — Teacher's Guide",
+  materials: ["Notebook", "Pencil", "Pen", "Computer", "Internet"],
+  days: [
+    {
+      day: "Monday",
+      theme: "Study Skills and Questioning",
+      activities: ["Quick Note-taking Skills", "Earth Science Introduction Video", "Conundrum Formulation Activity"],
+      outputs: ["Short Quiz", "Worksheet 1B — Big Question"],
+      hour1: "Introduction to the week's flow. Students watch a video on quick note-taking and apply it immediately to an introductory lesson on Earth Science — covering planetary systems, ecosystems, and environmental stability.",
+      hour2: "Introduction to conundrums. Students watch a video explaining what a conundrum is, then brainstorm and formulate their own Big Question related to Earth Science.",
+      links: [
+        { label: "Quick Note-taking Skills", url: "https://www.youtube.com/watch?v=8trrhJBKEfo" },
+        { label: "Earth Systems Video", url: "https://www.youtube.com/watch?v=8Jpt3JjFqLY" },
+        { label: "Interactive Quiz", url: "https://ahaslides.com" },
+        { label: "What is a Conundrum?", url: "https://www.youtube.com/watch?v=riXop2EySiA" },
+        { label: "Chocolate Conundrum (2/4 students)", url: "https://www.youtube.com/watch?v=o_P1Qrzy1pQ" },
+        { label: "Conundrum Video (3 students)", url: "https://www.youtube.com/watch?v=HRwmYoORRWE" },
+      ],
+      homework: "Write 5 conundrums about Earth Science you want to ask yourself."
+    },
+    {
+      day: "Tuesday",
+      theme: "Orienteering and Research",
+      activities: ["Orienteering / Mapping Activity", "Digital Research Guide", "Earth Science Keyword Research"],
+      outputs: ["Worksheet 2A — Orienteering Map", "Worksheet 2B — Research Worksheet"],
+      hour1: "Students watch orienteering videos and map out an Earth Science problem using keywords and concept mapping.",
+      hour2: "Introduction to research skills. Students investigate Earth Science keywords using Google, AI tools, and trusted websites.",
+      links: [
+        { label: "Orienteering Video — The Map", url: "https://www.youtube.com/watch?v=m60XVsGOchk" },
+        { label: "Orienteering Video — Planning the Route", url: "https://www.youtube.com/watch?v=2Qp6tgN9ppM" },
+        { label: "National Geographic — Earth Science", url: "https://kids.nationalgeographic.com/science/article/earth" },
+        { label: "NASA Earth", url: "https://www.nasa.gov/earth/" },
+        { label: "Khan Academy — Earth and Space Science", url: "https://www.khanacademy.org/science/earth-and-space-science" },
+      ],
+      homework: "Page 2 of 2A or 2B if not finished. Writing: How does human activity affect Earth's closed-loop systems?"
+    },
+    {
+      day: "Wednesday",
+      theme: "Space Skill and Problem Solving",
+      activities: ["System Equilibrium Mapping", "Closed-Loop Life Support System Design", "Earth Systems Quiz"],
+      outputs: ["Quiz 3A — Earth Systems", "Worksheet 3B — Connect Space Skills to Problem"],
+      hour1: "Students learn the Space Skill: System Equilibrium Mapping. They watch videos on what keeps Earth alive and how ecosystems stay balanced, then take a short quiz.",
+      hour2: "Students apply System Equilibrium Mapping to solve their Big Question from Monday using a Quick Draw activity and Worksheet 3B.",
+      links: [
+        { label: "What Keeps Earth Alive?", url: "https://www.youtube.com/watch?v=oS9_kLFMb8s" },
+        { label: "How Do Ecosystems Stay Balanced?", url: "https://www.youtube.com/watch?v=jFTBFHPzRx4" },
+        { label: "Interactive Quiz", url: "https://ahaslides.com" },
+      ],
+      homework: "Practice System Mapping — draw how water cycles on Earth using text and drawings."
+    },
+    {
+      day: "Thursday",
+      theme: "Tech and Production",
+      activities: ["Mind Mapping Tutorial", "Paper Mind Map Activity", "Digital Presentation Creation"],
+      outputs: ["Paper Mind Map", "Digital Presentation"],
+      hour1: "Students watch a mind mapping tutorial and create a paper-based mind map of their Earth Science problem. They present it via video recording.",
+      hour2: "Students use AI image generation tools to create icons and visuals, then convert their paper mind map into a digital presentation.",
+      links: [
+        { label: "Mind Mapping Tutorial", url: "https://www.youtube.com/watch?v=xCyjFipytRE" },
+        { label: "AI Image Generator", url: "https://www.freepik.com/ai/image-generator" },
+      ],
+      homework: "Finalize your digital presentation — make sure everything is perfect for tomorrow."
+    },
+    {
+      day: "Friday",
+      theme: "Idea Sharing and Speech Communication",
+      activities: ["Presentation Prep and Script Writing", "Mock Presentation", "Final Graded Presentation"],
+      outputs: ["Mock Presentation (Hour 1)", "Graded Final Presentation (Hour 2)"],
+      hour1: "Students finalize their presentation, review the rubric and space race scoring, then do a mock presentation with open forum feedback.",
+      hour2: "Invite teachers to watch. Students deliver their final graded presentation. Update space race scoring after.",
+      links: [],
+      homework: "None — great work this week!"
+    },
+  ]
+};
+
 const MOON_TEACHER_GUIDE = {
   title: "Week 2: The Moon — Teacher's Guide",
   materials: ["Notebook", "Pencil", "Pen", "Computer", "Internet"],
@@ -1362,6 +1439,7 @@ const App: React.FC = () => {
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
   const [miniGame, setMiniGame] = useState<string | null>(null);
   const [wonGames, setWonGames] = useState<Record<string, boolean>>({});
+  const [showEarthTeacherGuide, setShowEarthTeacherGuide] = React.useState(false);
   const [showMoonTeacherGuide, setShowMoonTeacherGuide] = useState(false);
   const [showMarsTeacherGuide, setShowMarsTeacherGuide] = useState(false);
   const [showRoverTeacherGuide, setShowRoverTeacherGuide] = useState(false);
@@ -1671,6 +1749,100 @@ const App: React.FC = () => {
       case 'week6':
       case 'week7':
       case 'week8':
+        if (activeTab === 'week1' && showEarthTeacherGuide) {
+          const guide = EARTH_TEACHER_GUIDE;
+          return (
+            <div className="relative min-h-screen">
+              <VideoBackground src={WEEK_DATA['1'].video} />
+              <div className="relative z-10 space-y-8">
+                <button
+                  onClick={() => setShowEarthTeacherGuide(false)}
+                  className="flex items-center gap-2 text-nobel-gold font-bold text-sm tracking-widest uppercase hover:gap-3 transition-all mb-8"
+                >
+                  <ChevronLeft size={20} /> Back to Earth Science
+                </button>
+
+                <div className="p-12 bg-[#111827]/40 backdrop-blur-md rounded-3xl border border-[#00d4ff]/15 shadow-sm relative overflow-hidden glass-panel">
+                  <div className="absolute top-0 right-0 p-8 text-3xl font-display text-[#f0f4ff] opacity-10 select-none">TG</div>
+                  <div className="relative z-10">
+                    <SectionTitle subtitle="Mission Preparation">{guide.title}</SectionTitle>
+                  </div>
+                </div>
+
+                <div className="p-8 bg-[#111827] rounded-2xl border border-[#00d4ff]/15 app-card">
+                  <h4 className="font-display text-2xl mb-6">Materials Needed</h4>
+                  <div className="flex flex-wrap gap-3">
+                    {guide.materials.map((item, i) => (
+                      <span key={i} className="px-4 py-2 bg-[#0a0e1a] border border-[#00d4ff]/10 rounded-xl text-[#8892a4] text-sm">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {guide.days.map((d, i) => (
+                    <Accordion
+                      key={i}
+                      title={`${d.day}: ${d.theme}`}
+                      isOpen={expandedItems[`tg-day-${i}`]}
+                      onClick={() => toggleExpand(`tg-day-${i}`)}
+                      icon={Calendar}
+                    >
+                      <div className={`space-y-6 py-4 ${expandedItems[`tg-day-${i}`] ? 'border-l-2 border-nobel-gold pl-6 -ml-6' : ''}`}>
+                        <div>
+                          <h5 className="text-xs font-bold tracking-widest uppercase text-nobel-gold mb-3">Activities & Outputs</h5>
+                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {[...d.activities, ...d.outputs].map((item, j) => (
+                              <li key={j} className="flex items-center gap-2 text-sm text-[#8892a4]">
+                                <div className="w-1.5 h-1.5 rounded-full bg-nobel-gold/40" /> {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="p-4 bg-[#0a0e1a]/50 rounded-xl border border-white/5">
+                            <div className="text-[10px] font-bold text-nobel-gold uppercase mb-2">Hour 1 Breakdown</div>
+                            <p className="text-sm text-[#8892a4] leading-relaxed">{d.hour1}</p>
+                          </div>
+                          <div className="p-4 bg-[#0a0e1a]/50 rounded-xl border border-white/5">
+                            <div className="text-[10px] font-bold text-nobel-gold uppercase mb-2">Hour 2 Breakdown</div>
+                            <p className="text-sm text-[#8892a4] leading-relaxed">{d.hour2}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-3">
+                          {d.links.map((link, j) => (
+                            <a
+                              key={j}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 border border-nobel-gold/30 rounded-lg text-nobel-gold text-xs font-bold uppercase tracking-widest hover:bg-nobel-gold hover:text-white transition-all flex items-center gap-2"
+                            >
+                              <ArrowRight size={12} /> {link.label}
+                            </a>
+                          ))}
+                        </div>
+
+                        {d.homework && (
+                          <div className="pt-4 border-t border-white/5">
+                            <p className="text-sm text-[#8892a4]/70 italic">
+                              <span className="font-bold not-italic text-nobel-gold/50 mr-2">HOMEWORK:</span>
+                              {d.homework}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </Accordion>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        }
+
         if (activeTab === 'week2' && showMoonTeacherGuide) {
           const guide = MOON_TEACHER_GUIDE;
           return (
@@ -2377,10 +2549,11 @@ const App: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  {(activeTab === 'week2' || activeTab === 'week3' || activeTab === 'week4' || activeTab === 'week5' || activeTab === 'week6' || activeTab === 'week7') && (
+                  {(activeTab === 'week1' || activeTab === 'week2' || activeTab === 'week3' || activeTab === 'week4' || activeTab === 'week5' || activeTab === 'week6' || activeTab === 'week7') && (
                     <button
                       onClick={() => {
-                        if (activeTab === 'week2') setShowMoonTeacherGuide(true);
+                        if (activeTab === 'week1') setShowEarthTeacherGuide(true);
+                        else if (activeTab === 'week2') setShowMoonTeacherGuide(true);
                         else if (activeTab === 'week3') setShowRoverTeacherGuide(true);
                         else if (activeTab === 'week4') setShowMarsTeacherGuide(true);
                         else if (activeTab === 'week5') setShowLifeTeacherGuide(true);
